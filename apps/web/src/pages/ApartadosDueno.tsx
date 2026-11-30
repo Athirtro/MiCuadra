@@ -1,9 +1,10 @@
 import { MessageCircle } from 'lucide-react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Navigate, useParams } from 'react-router'
+import { BarraPanelNegocio, useNegocioPanel } from '../components/BarraPanelNegocio'
 import { TarjetaApartado } from '../components/TarjetaApartado'
-import { apiEnviar, apiGet, type Apartado, type CambioEstadoApartado, type MiNegocio } from '../lib/api'
+import { apiEnviar, apiGet, type Apartado, type CambioEstadoApartado } from '../lib/api'
 import { enlaceWhatsappTexto } from '../lib/negocio'
 import { usePerfil } from '../lib/sesion'
 import { Cargando } from './Cuenta'
@@ -45,11 +46,7 @@ export function ApartadosDueno() {
   const [vista, setVista] = useState<Vista>('tablero')
   const filtro = vista === 'tablero' ? 'abiertos' : vista
 
-  const negocios = useQuery({
-    queryKey: ['mis-negocios', sesion?.user.id],
-    queryFn: () => apiGet<MiNegocio[]>('/mis-negocios', undefined, token),
-    enabled: Boolean(token),
-  })
+  const info = useNegocioPanel(id)
   const pedidos = useQuery({
     queryKey: ['apartados-negocio', id, filtro],
     queryFn: () => apiGet<Apartado[]>(`/mis-negocios/${id}/apartados?estado=${filtro}`, undefined, token),
@@ -59,22 +56,18 @@ export function ApartadosDueno() {
 
   if (cargandoSesion) return <Cargando />
   if (!sesion || !token) return <Navigate to="/entrar" replace />
-  const negocio = negocios.data?.find((n) => n.id === id)
 
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8">
-      <div className="max-w-xl">
-        <Link to="/cuenta" className="text-sm font-bold text-green underline">
-          ← Mi cuenta
-        </Link>
-        <h1 className="mt-1 text-2xl font-black">Pedidos de {negocio?.nombre ?? 'tu negocio'}</h1>
-        <p className="mt-1 text-muted">
-          Todo es contra entrega: el vecino paga cuando recibe, en efectivo o por transferencia. Al aceptar un pedido se
-          descuenta del inventario.
-        </p>
-        <Link to={`/mi-negocio/${id}/catalogo`} className="mt-2 inline-block font-bold text-green underline">
-          Editar mi catálogo
-        </Link>
+      <div className="max-w-xl flex flex-col gap-3">
+        <BarraPanelNegocio id={id} info={info} />
+        <div>
+          <h1 className="text-2xl font-black">Pedidos de {info.nombre ?? 'tu negocio'}</h1>
+          <p className="mt-1 text-muted">
+            Todo es contra entrega: el vecino paga cuando recibe, en efectivo o por transferencia. Al aceptar un pedido se
+            descuenta del inventario.
+          </p>
+        </div>
       </div>
 
       <div className="grid max-w-xl grid-cols-3 gap-1 rounded-caja bg-block p-1" role="tablist" aria-label="Ver pedidos">

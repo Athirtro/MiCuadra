@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
-import { apiEnviar, apiGet, type Foto, type MiNegocio } from '../lib/api'
+import { BarraPanelNegocio, useNegocioPanel } from '../components/BarraPanelNegocio'
+import { apiEnviar, apiGet, type Foto } from '../lib/api'
 import { comprimirFoto } from '../lib/imagen'
 import { usePerfil } from '../lib/sesion'
 import { borrarArchivoFoto, subirFoto } from '../lib/supabase'
@@ -18,11 +19,7 @@ export function FotosNegocio() {
   const [subiendo, setSubiendo] = useState(0)
   const [error, setError] = useState<string | null>(null)
 
-  const negocios = useQuery({
-    queryKey: ['mis-negocios', sesion?.user.id],
-    queryFn: () => apiGet<MiNegocio[]>('/mis-negocios', undefined, token),
-    enabled: Boolean(token),
-  })
+  const info = useNegocioPanel(id)
   const fotos = useQuery({
     queryKey: ['fotos', id],
     queryFn: () => apiGet<Foto[]>(`/mis-negocios/${id}/fotos`, undefined, token),
@@ -52,7 +49,7 @@ export function FotosNegocio() {
     )
   }
 
-  const nombre = negocios.data?.find((n) => n.id === id)?.nombre ?? 'tu negocio'
+  const nombre = info.nombre ?? 'tu negocio'
   const lista = fotos.data
   const espacio = MAX_FOTOS - lista.length
 
@@ -77,7 +74,8 @@ export function FotosNegocio() {
   }
 
   return (
-    <section className="mx-auto flex max-w-md flex-col gap-4 px-4 py-8">
+    <section className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-8">
+      <BarraPanelNegocio id={id} info={info} />
       <div>
         <h1 className="text-2xl font-black">Fotos de {nombre}</h1>
         <p className="mt-1 text-muted">
@@ -124,7 +122,10 @@ export function FotosNegocio() {
       >
         {espacio <= 0 ? 'Ya tienes las 5 fotos' : subiendo ? 'Subiendo…' : 'Agregar fotos'}
       </button>
-      <Link to="/cuenta" className="tap flex items-center justify-center rounded-caja border border-line px-4 font-bold">
+      <Link
+        to={info.esSoporteAdmin ? '/admin/negocios' : '/cuenta'}
+        className="tap flex items-center justify-center rounded-caja border border-line px-4 font-bold"
+      >
         Listo
       </Link>
     </section>

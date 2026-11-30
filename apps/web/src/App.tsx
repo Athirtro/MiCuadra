@@ -67,6 +67,7 @@ export function App() {
           <Route path="/cuenta" element={<Cuenta />} />
           <Route path="/bienvenida" element={<Bienvenida />} />
           <Route path="/mi-negocio/nuevo" element={<RegistrarNegocio />} />
+          <Route path="/mi-negocio/:id" element={<RedirigirCatalogo />} />
           <Route path="/mi-negocio/:id/fotos" element={<FotosNegocio />} />
           <Route path="/mi-negocio/:id/catalogo" element={<CatalogoDueno />} />
           <Route path="/mi-negocio/:id/estadisticas" element={<EstadisticasNegocio />} />
@@ -134,4 +135,9 @@ function NoEncontrado() {
 function RedirigirPedidos() {
   const { id = '' } = useParams()
   return <Navigate to={`/mi-negocio/${id}/pedidos`} replace />
+}
+
+function RedirigirCatalogo() {
+  const { id = '' } = useParams()
+  return <Navigate to={`/mi-negocio/${id}/catalogo`} replace />
 }

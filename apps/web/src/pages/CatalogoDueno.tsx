@@ -2,8 +2,9 @@ import { Camera, Flame, Package, Pencil, Plus, Scissors, ShoppingBasket } from '
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
+import { BarraPanelNegocio, useNegocioPanel } from '../components/BarraPanelNegocio'
 import { Dialogo } from '../components/Dialogo'
-import { apiEnviar, apiGet, type Catalogo, type Item, type ItemEntrada, type MiNegocio, type Seccion } from '../lib/api'
+import { apiEnviar, apiGet, type Catalogo, type Item, type ItemEntrada, type Seccion } from '../lib/api'
 import { formatoCOP } from '../lib/formato'
 import { comprimirFoto } from '../lib/imagen'
 import { usePerfil } from '../lib/sesion'
@@ -18,11 +19,7 @@ export function CatalogoDueno() {
   const [editando, setEditando] = useState<Item | 'nuevo' | null>(null)
   const [seccionEditando, setSeccionEditando] = useState<Seccion | 'nueva' | null>(null)
 
-  const negocios = useQuery({
-    queryKey: ['mis-negocios', sesion?.user.id],
-    queryFn: () => apiGet<MiNegocio[]>('/mis-negocios', undefined, token),
-    enabled: Boolean(token),
-  })
+  const info = useNegocioPanel(id)
   const catalogo = useQuery({
     queryKey: ['mi-catalogo', id],
     queryFn: () => apiGet<Catalogo>(`/mis-negocios/${id}/catalogo`, undefined, token),
@@ -50,7 +47,6 @@ export function CatalogoDueno() {
     )
   }
 
-  const negocio = negocios.data?.find((n) => n.id === id)
   const { secciones, items } = catalogo.data
   const grupos = [
     ...secciones.map((s) => ({ seccion: s as Seccion | null, items: items.filter((i) => i.seccion_id === s.id) })),
@@ -59,18 +55,13 @@ export function CatalogoDueno() {
 
   return (
     <section className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-8 pb-28">
+      <BarraPanelNegocio id={id} info={info} />
       <div>
-        <Link to="/cuenta" className="text-sm font-bold text-green underline">
-          ← Mi cuenta
-        </Link>
-        <h1 className="mt-1 text-2xl font-black">Catálogo de {negocio?.nombre ?? 'este negocio'}</h1>
+        <h1 className="text-2xl font-black">Catálogo de {info.nombre ?? 'este negocio'}</h1>
         <p className="mt-1 text-muted">
           Lo que agregues aquí lo ven los vecinos en tu perfil y lo pueden pedir contra entrega. Si llevas inventario, se
           descuenta solo cuando aceptas un pedido.
         </p>
-        <Link to={`/mi-negocio/${id}/pedidos`} className="mt-2 inline-block font-bold text-green underline">
-          Ver pedidos{negocio?.apartados_pendientes ? ` (${negocio.apartados_pendientes} por aceptar)` : ''}
-        </Link>
       </div>
 
       <div className="flex flex-wrap gap-2" aria-label="Secciones">

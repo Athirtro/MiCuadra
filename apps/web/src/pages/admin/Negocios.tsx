@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { ExternalLink, MapPinned, Pencil, Plus } from 'lucide-react'
+import { ExternalLink, MapPinned, Pencil } from 'lucide-react'
 import { lazy, Suspense, useDeferredValue, useState } from 'react'
 import { Link } from 'react-router'
 import { apiGet, type Barrio, type BarrioEnMapa, type CambioEstadoNegocio, type EdicionNegocio, type NegocioAdmin, type Punto } from '../../lib/api'
@@ -42,12 +42,6 @@ export function Negocios() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link
-        to="/admin/negocios/agregar"
-        className="tap inline-flex items-center justify-center self-start rounded-caja bg-green px-4 font-bold text-green-ink"
-      >
-        <Plus className="mr-1.5 size-5" aria-hidden="true" /> Agregar negocios (uno o por CSV)
-      </Link>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Filtro etiqueta="Estado" valor={estado} opciones={ESTADOS} onChange={setEstado} />
         <input
@@ -167,25 +161,26 @@ function TarjetaNegocio({ n }: { n: NegocioAdmin }) {
           >
             <Pencil className="mr-1.5 size-4" aria-hidden="true" /> Editar nombre y ubicación
           </button>
+          <Link
+            to={`/mi-negocio/${n.id}/catalogo`}
+            className="tap inline-flex items-center rounded-caja bg-green px-4 font-bold text-green-ink"
+          >
+            Ver perfil
+          </Link>
           {n.estado === 'pendiente' && (
             <button type="button" onClick={() => setRechazando(true)} className="tap rounded-caja border border-line px-4 font-bold">
               Rechazar
             </button>
           )}
           {n.estado === 'activo' && (
-            <>
-              <Link to={`/n/${n.slug}`} className="tap inline-flex items-center rounded-caja border border-line px-4 font-bold">
-                Ver perfil
-              </Link>
-              <button
-                type="button"
-                disabled={cambiar.isPending}
-                onClick={() => cambiar.mutate({ estado: 'inactivo' })}
-                className="tap rounded-caja border border-line px-4 font-bold disabled:opacity-50"
-              >
-                Desactivar
-              </button>
-            </>
+            <button
+              type="button"
+              disabled={cambiar.isPending}
+              onClick={() => cambiar.mutate({ estado: 'inactivo' })}
+              className="tap rounded-caja border border-line px-4 font-bold disabled:opacity-50"
+            >
+              Desactivar
+            </button>
           )}
         </div>
       )}

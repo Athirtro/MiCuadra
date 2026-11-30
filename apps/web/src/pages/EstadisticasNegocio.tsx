@@ -2,7 +2,8 @@ import { Banknote, Eye, Footprints, MessageCircle, ShoppingBasket, Users, type L
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
-import { apiGet, type Estadisticas, type MiNegocio } from '../lib/api'
+import { BarraPanelNegocio, useNegocioPanel } from '../components/BarraPanelNegocio'
+import { apiGet, type Estadisticas } from '../lib/api'
 import { formatoCOP } from '../lib/formato'
 import { usePerfil } from '../lib/sesion'
 import { Cargando } from './Cuenta'
@@ -28,11 +29,7 @@ export function EstadisticasNegocio() {
   const { sesion, token, cargandoSesion } = usePerfil()
   const [dias, setDias] = useState<(typeof PERIODOS)[number]>(30)
 
-  const negocios = useQuery({
-    queryKey: ['mis-negocios', sesion?.user.id],
-    queryFn: () => apiGet<MiNegocio[]>('/mis-negocios', undefined, token),
-    enabled: Boolean(token),
-  })
+  const info = useNegocioPanel(id)
   const datos = useQuery({
     queryKey: ['estadisticas', id, dias],
     queryFn: () => apiGet<Estadisticas>(`/mis-negocios/${id}/estadisticas?dias=${dias}`, undefined, token),
@@ -57,14 +54,11 @@ export function EstadisticasNegocio() {
   }
 
   const e = datos.data
-  const negocio = negocios.data?.find((n) => n.id === id)
   return (
     <section className="mx-auto flex max-w-xl flex-col gap-5 px-4 py-8 pb-28" aria-busy={datos.isFetching}>
+      <BarraPanelNegocio id={id} info={info} />
       <div>
-        <Link to="/cuenta" className="text-sm font-bold text-green underline">
-          ← Mi cuenta
-        </Link>
-        <h1 className="mt-1 text-2xl font-black">Cómo le va a {negocio?.nombre ?? 'este negocio'}</h1>
+        <h1 className="text-2xl font-black">Cómo le va a {info.nombre ?? 'este negocio'}</h1>
         <p className="mt-1 text-muted">Lo que hacen los vecinos con tu ficha en MiCuadra. Se cuenta en hora de Colombia.</p>
       </div>
 
