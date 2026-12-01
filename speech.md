@@ -1,33 +1,40 @@
 ### Elevator Speech
-#### Borrador 1
+#### Borrador 2
+
 ---
 
-**[Pausa breve, mirada al público]**
+**[Se acerca al público, sonríe]**
 
-Doña Carmen lleva veinte años con su tienda en el barrio Cuba, en Pereira. Conoce a todos sus clientes por nombre. Pero si usted la busca en internet hoy, no la encuentra. Y el estudiante que vive a dos cuadras, que necesita plata para el semestre, tampoco tiene cómo generar un ingreso entre clase y clase. Dos problemas reales, dos personas reales, separadas por dos cuadras. **[Pausa]**
+¿Alguna vez ha necesitado algo de la tienda de la esquina y no ha podido salir? Doña Carmen sabe eso muy bien. Lleva veinte años atendiendo el barrio Cuba, en Pereira, y conoce a cada cliente por su nombre. Pero búsquela en internet y no aparece. **[Pausa]**
 
-En Colombia, más del 60% del empleo es informal. Los micronegocios de barrio mueven economías enteras, invisibles digitalmente. Eso es lo que queremos cambiar.
+Y a dos cuadras de ahí, un estudiante necesita plata para el semestre y no tiene cómo ganarla entre clase y clase. Dos problemas. Dos personas. Dos cuadras. **[Pausa breve]**
 
-**[Con convicción]**
+**[Con energía]**
 
-Nuestra propuesta se llama **MiCuadra**: una plataforma que conecta negocios de barrio con sus vecinos a través de un directorio vecinal y una red de mandados entre personas de la misma cuadra. El usuario encuentra la tienda, la barbería o la panadería más cercana en segundos, y si no puede salir, le pide a un vecino que vaya por él. Sin flotas, sin logística compleja. Solo comunidad.
+Así funciona la economía de barrio en Colombia: más del 60% del empleo es informal, y los micronegocios mueven ciudades enteras, pero casi no existen en el mundo digital. Eso es lo que queremos cambiar.
 
-Dos ventajas nos distinguen: primero, el negocio aparece en el mapa gratis, sin pagar nada por visibilidad. Segundo, cada mandado completado es ingreso real para un estudiante o vecino con tiempo disponible. El valor llega antes que cualquier factura.
+**[Gesto firme]**
 
-**[Pausa]**
+Se llama **MiCuadra**. Es una plataforma que conecta a los negocios de barrio con sus vecinos mediante un directorio local y una red de mandados entre personas de la misma cuadra. Usted busca la tienda, la barbería o la panadería más cercana en segundos. ¿No puede salir? Un vecino va por usted. Sin flotas, sin logística compleja. Solo comunidad.
 
-Rappi cobra hasta el 30% de comisión y solo le sirve a quien tiene domicilios. Los directorios estáticos no tienen transacción. Nosotros estamos en el medio: visibilidad gratuita para el negocio, utilidad real para el usuario, e ingreso flexible para el mensajero. Nadie está haciendo esto a nivel de cuadra en el Eje Cafetero.
+Y tiene dos ventajas. **Primera:** el negocio aparece en el mapa sin pagar un peso por visibilidad. **Segunda:** cada mandado completado es ingreso real para un estudiante o un vecino con tiempo libre. El valor llega antes que cualquier factura.
 
-Nuestro mercado inicial son los barrios con alta densidad de micronegocios y zonas universitarias de Pereira: estimamos más de 4.000 comercios informales solo en la ciudad. La meta de validación es 40 negocios activos, 200 usuarios semanales recurrentes y 15 mensajeros listos antes de activar el motor transaccional.
+**[Pausa, mirada directa]**
 
-**[Énfasis]**
+Rappi cobra hasta el 30% de comisión y solo sirve para domicilios. Los directorios estáticos muestran la tienda, pero no generan ninguna transacción. Nosotros estamos en el medio: visibilidad gratis para el negocio, utilidad para el usuario e ingreso flexible para quien hace el mandado. Y nadie está haciendo esto a nivel de cuadra en el Eje Cafetero.
 
-El modelo es simple: cobramos una micro-comisión de entre $1.500 y $3.000 pesos por mandado completado. Con 5 mandados diarios desde el arranque, generamos flujo de caja desde la primera semana. Sin suscripciones que nadie quiere pagar. Solo ingresos cuando entregamos valor real. Para un aliado o inversionista, eso significa riesgo bajo y escala clara: más barrios, más ciudades, el mismo modelo.
+**[Entusiasmo contenido]**
 
-**[Sonrisa, con calma]**
+Empezamos en los barrios con más micronegocios y en las zonas universitarias de Pereira, donde calculamos más de 4.000 comercios informales. Nuestra meta de validación es clara: **40 negocios activos, 200 usuarios semanales recurrentes y 15 mensajeros listos** antes de activar el motor transaccional.
 
-Somos tres estudiantes de la Universidad Tecnológica de Pereira. Yo, Kevin Esguerra, quien construye el producto; Andrés Felipe Morales, quien entiende el mercado; y Juan Sebastián Sánchez quien se encarga de ejecutar el crecimiento. Conocemos el barrio porque somos del barrio. Y eso, en este negocio, vale más que cualquier oficina.
+**[Énfasis, bajando un poco la voz]**
 
-**[Pausa final]**
+El modelo es simple. Cobramos una micro-comisión de entre $1.500 y $3.000 pesos por mandado completado. Con 5 mandados diarios desde el arranque, ya hay flujo de caja desde la primera semana. Sin suscripciones que nadie quiere pagar. Solo ganamos cuando entregamos valor. Para un aliado o inversionista, eso significa riesgo bajo y una ruta clara de crecimiento: más barrios, más ciudades, el mismo modelo.
 
-MiCuadra. El mapa vivo de tu cuadra. Gracias.
+**[Sonrisa, tono cercano]**
+
+Somos tres estudiantes de la Universidad Tecnológica de Pereira. Yo, Kevin Esguerra, construyo el producto. Andrés Felipe Morales entiende el mercado. Juan Sebastián Sánchez se encarga de ejecutar el crecimiento. Conocemos el barrio porque somos del barrio, y en este negocio eso vale más que cualquier oficina.
+
+**[Pausa final, mirada al público]**
+
+¿Cuántas cuadras le faltan a su barrio para tener su propio mapa vivo? **[Pausa]** MiCuadra. Gracias.
